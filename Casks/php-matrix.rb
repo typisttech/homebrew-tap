@@ -28,6 +28,8 @@ cask "php-matrix" do
 
   binary "php-matrix"
 
+  generate_completions_from_executable("php-matrix", "completion")
+
   postflight_steps do
     on_macos do
       run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/php-matrix"]
